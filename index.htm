@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آکادمی کارآگاهان جوان | دبستان غیردولتی شایان</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --navy: #0a192f;
+      --ice-blue: #a8dadc;
+      --snow: #f8f9fa;
+      --gold: #ffd166;
+      --warm-red: #ef476f;
+      --pine: #1d3557;
+      --frost: rgba(255, 255, 255, 0.1);
+      --glass: rgba(255, 255, 255, 0.08);
+    }
+    
+    body {
+      font-family: 'Vazirmatn', 'IRANSans', sans-serif;
+      background: var(--navy);
+      color: var(--snow);
+      line-height: 1.6;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    /* Snowflakes */
+    .snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+    .snowflake {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(100vh); }
+    }
+    
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 15px;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .section {
+      display: none;
+      padding: 25px 15px;
+      animation: fadeIn 0.5s ease-out;
+    }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+    /* Badge */
+    .badge-container { text-align: center; margin: 25px 0; }
+    .badge {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 15px;
+      background: linear-gradient(145deg, #d4af37, #f9d71c);
+      border-radius: 50%;
+      position: relative;
+      box-shadow: 0 0 0 5px rgba(255,255,255,0.2), 0 6px 20px rgba(0,0,0,0.3);
+      border: 5px solid white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge-text {
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--navy);
+      text-align: center;
+      line-height: 1.4;
+    }
+    
+    h1 {
+      font-size: 2rem;
+      text-align: center;
+      margin: 15px 0;
+      color: var(--gold);
+      text-shadow: 0 2px 3px rgba(0,0,0,0.3);
+    }
+    
+    .teacher-credit {
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--ice-blue);
+      margin: 15px 0;
+      font-style: italic;
+    }
+    
+    /* Form */
+    .signup-form { max-width: 420px; margin: 35px auto; text-align: center; }
+    .input-group { margin: 20px 0; }
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 1.1rem;
+      border: 3px solid var(--ice-blue);
+      border-radius: 12px;
+      background: var(--glass);
+      color: white;
+      text-align: center;
+      font-family: inherit;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--gold); }
+    input[type="text"].error { animation: shake 0.4s; border-color: var(--warm-red); }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+    .error-message {
+      color: var(--warm-red);
+      margin-top: 5px;
+      font-size: 0.8rem;
+      display: none;
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 11px 25px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.25s;
+      min-width: 150px;
+      margin: 6px;
+      background: linear-gradient(135deg, var(--ice-blue), #457b9d);
+      color: var(--navy);
+      font-family: inherit;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+    .btn:hover { transform: scale(1.03); box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, var(--gold), #e9c46a); color: var(--navy); }
+    .btn-success { background: linear-gradient(135deg, #4CAF50, #81C784); color: white; }
+    .btn-certificate { 
+      background: linear-gradient(135deg, #FF6B6B, #FF8E53); 
+      color: white;
+      font-size: 1.25rem;
+      padding: 14px;
+      margin: 25px 0;
+    }
+    
+    .btn-nav { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+    
+    /* Video section */
+    .video-container { max-width: 620px; margin: 20px auto; }
+    .video-card {
+      background: var(--glass);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+      border: 2px solid var(--frost);
+    }
+    .video-embed {
+      width: 100%;
+      height: 0;
+      padding-bottom: 56.25%;
+      position: relative;
+    }
+    .video-embed iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    /* Test section */
+    .timer-box {
+      background: var(--warm-red);
+      color: white;
+      font-size: 1.4rem;
+      font-weight: bold;
+      text-align: center;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 20px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    
+    .question-item {
+      background: var(--glass);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+      border: 1px solid var(--frost);
+    }
+    
+    .question-header {
+      font-weight: bold;
+      color: var(--ice-blue);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+    }
+    .question-header::before {
+      content: "❓";
+      margin-left: 8px;
+      font-size: 1.2rem;
+    }
+    
+    .options { display: grid; gap: 8px; margin-top: 12px; }
+    .option-btn {
+      background: rgba(255,255,255,0.07);
+      border: 2px solid var(--frost);
+      border-radius: 10px;
+      padding: 12px 15px;
+      text-align: right;
+      font-size: 1rem;
+      cursor: pointer;
+      color: white;
+      transition: all 0.2s;
+    }
+    .option-btn:hover { background: rgba(255,255,255,0.12); }
+    .option-btn.selected { 
+      background: var(--gold); 
+      color: var(--navy); 
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+    
+    /* Feedback - Enhanced */
+    .feedback-container {
+      text-align: center;
+      padding: 25px 15px;
+    }
+    
+    .feedback-name {
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    
+    .feedback-message {
+      font-size: 1.4rem;
+      line-height: 1.5;
+      margin: 20px 0;
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--glass);
+      border: 1px solid var(--frost);
+    }
+    
+    .excellent { background: linear-gradient(135deg, #FFD700, #FFA500); color: #333; }
+    .good { background: linear-gradient(135deg, #A0D98D, #4CAF50); color: white; }
+    .try-again { background: linear-gradient(135deg, #A0C4FF, #457B9D); color: white; }
+    
+    .answer-sheet {
+      display: none;
+      margin-top: 25px;
+      background: var(--glass);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid var(--frost);
+    }
+    
+    .answer-item {
+      margin: 15px 0;
+      padding: 12px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+    }
+    
+    .correct { color: #4CAF50; font-weight: bold; }
+    .incorrect { color: var(--warm-red); font-weight: bold; }
+    
+    /* Responsive */
+    @media (max-width: 550px) {
+      h1 { font-size: 1.7rem; }
+      .badge { width: 140px; height: 140px; }
+      .badge-text { font-size: 13px; }
+      .btn { padding: 10px 20px; font-size: 1rem; min-width: 130px; }
+      .question-header { font-size: 1.05rem; }
+      .feedback-name { font-size: 1.5rem; }
+      .feedback-message { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Snowfall -->
+  <div class="snow" id="snow"></div>
+
+  <div class="container">
+    <!-- Section 1: Landing -->
+    <section id="section1" class="section active">
+      <div class="badge-container">
+        <div class="badge">
+          <div class="badge-text">کارآگاه<br>زمان</div>
+        </div>
+      </div>
+      <h1>خوش‌آمدید کارآگاهان!<br>عملیات اول: تسخیر زمان</h1>
+      <div class="teacher-credit">
+        آموزگار محترم: خانم ابراهیمی — دبستان غیردولتی شایان
+      </div>
+      <div class="signup-form">
+        <div class="input-group">
+          <input type="text" id="detectiveName" placeholder="نام کارآگاه جوان خود را وارد کنید…" maxlength="20">
+          <div id="errorMessage" class="error-message">لطفاً نام خود را وارد کنید!</div>
+        </div>
+        <button id="startBtn" class="btn btn-primary">شروع مأموریت</button>
+      </div>
+    </section>
+
+    <!-- Section 2: Video -->
+    <section id="section2" class="section">
+      <h2 style="font-size:1.8rem; color:var(--ice-blue); margin:20px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--gold); display:inline-block;">
+        پرونده اول: شناسایی دزدان زمان
+      </h2>
+      <div class="video-container">
+        <div class="video-card">
+          <div class="video-embed">
+            <iframe 
+              src="https://drive.google.com/file/d/13Of0n8Ka1pHxq0ofEFV3ATEG-KC0lBFG/preview" 
+              width="640" 
+              height="360"
+              allow="autoplay"
+              title="آموزش کارآگاهان زمان">
+            </iframe>
+          </div>
+        </div>
+      </div>
+      <div class="btn-nav">
+        <button class="btn" id="prev2">قبلی</button>
+        <button class="btn" id="next2">بعدی</button>
+      </div>
+    </section>
+
+    <!-- Section 3: Summary -->
+    <section id="section3" class="section">
+      <h2 style="font-size:1.8rem; color:var(--ice-blue); margin:20px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--gold); display:inline-block;">
+        گزارش عملیاتی — خلاصهٔ مأموریت
+      </h2>
+      <div style="background:var(--glass); border-radius:16px; padding:20px; margin:20px 0; border:1px solid var(--frost);">
+        <p><strong>🕵️ دزدان نامرئی زمان:</strong></p>
+        <ul style="list-style:none; padding-right:15px; margin-top:8px;">
+          <li style="margin:8px 0; position:relative; padding-right:20px;">
+            <span style="position:absolute; right:0; color:var(--gold); font-size:1.4rem;">•</span>
+            <strong>آقای کلافه</strong>: ۲۰ دقیقه وقت‌کشی برای پیدا کردن مداد!
+          </li>
+          <li style="margin:8px 0; position:relative; padding-right:20px;">
+            <span style="position:absolute; right:0; color:var(--gold); font-size:1.4rem;">•</span>
+            <strong>غول تبلت</strong>: دزدیدن زمان ورزش و خواب
+          </li>
+          <li style="margin:8px 0; position:relative; padding-right:20px;">
+            <span style="position:absolute; right:0; color:var(--gold); font-size:1.4rem;">•</span>
+            <strong>خانم فردا</strong>: «حالا بعداً انجام می‌دم»
+          </li>
+        </ul>
+        <div style="background:var(--gold); color:var(--navy); border-radius:14px; padding:10px; margin:12px 0; font-weight:600; font-size:0.95rem;">
+          «وقتی دزد تنبلی بگوید 'بعداً'… کلک بزن! فقط ٥ دقیقه شروع کن.»
+        </div>
+        <p style="margin-top:10px;"><strong>🐸 قانون اول:</strong> قورباغهٔ بزرگ (کار سخت) را اول قورت بده!</p>
+        <p><strong>🗺️ برنامه‌ریزی = نقشهٔ گنج</strong> — هرگز زمان بازی را حذف نکن!</p>
+      </div>
+      <div class="btn-nav">
+        <button class="btn" id="prev3">قبلی</button>
+        <button class="btn" id="next3">بعدی</button>
+      </div>
+    </section>
+
+    <!-- Section 4: Examples -->
+    <section id="section4" class="section">
+      <h2 style="font-size:1.8rem; color:var(--ice-blue); margin:20px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--gold); display:inline-block;">
+        شواهد واقعی: موارد مشاهده‌شده
+      </h2>
+      <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin:20px 0;">
+        <div style="width:160px; background:linear-gradient(135deg, var(--ice-blue), #457b9d); border-radius:10px; padding:10px; text-align:center; font-size:0.95rem;">
+          <div style="font-size:2.2rem; margin:6px 0;">❓</div>
+          <p style="font-weight:bold;">صبح مدرسه</p>
+          <div style="background:var(--gold); color:var(--navy); border-radius:6px; padding:5px; margin-top:6px;">
+            وسایل را از شب قبل جا بزن!
+          </div>
+        </div>
+        <div style="width:160px; background:linear-gradient(135deg, var(--ice-blue), #457b9d); border-radius:10px; padding:10px; text-align:center; font-size:0.95rem;">
+          <div style="font-size:2.2rem; margin:6px 0;">❓</div>
+          <p style="font-weight:bold;">وقت بازی</p>
+          <div style="background:var(--gold); color:var(--navy); border-radius:6px; padding:5px; margin-top:6px;">
+            فقط ٥ دقیقه شروع کن!
+          </div>
+        </div>
+        <div style="width:160px; background:linear-gradient(135deg, var(--ice-blue), #457b9d); border-radius:10px; padding:10px; text-align:center; font-size:0.95rem;">
+          <div style="font-size:2.2rem; margin:6px 0;">❓</div>
+          <p style="font-weight:bold;">بعد از درس</p>
+          <div style="background:var(--gold); color:var(--navy); border-radius:6px; padding:5px; margin-top:6px;">
+            هر ٤٥ دقیقه، ٥ دقیقه استراحت!
+          </div>
+        </div>
+        <div style="width:160px; background:linear-gradient(135deg, var(--ice-blue), #457b9d); border-radius:10px; padding:10px; text-align:center; font-size:0.95rem;">
+          <div style="font-size:2.2rem; margin:6px 0;">❓</div>
+          <p style="font-weight:bold;">مشق‌ها و بازی</p>
+          <div style="background:var(--gold); color:var(--navy); border-radius:6px; padding:5px; margin-top:6px;">
+            برنامه‌ریزی = کلید جایزه!
+          </div>
+        </div>
+      </div>
+      <div class="btn-nav">
+        <button class="btn" id="prev4">قبلی</button>
+        <button class="btn" id="next4">بعدی</button>
+      </div>
+    </section>
+
+    <!-- Section 5: Test (10 questions, 3 minutes) -->
+    <section id="section5" class="section">
+      <h2 style="font-size:1.8rem; color:var(--ice-blue); margin:15px 0 8px; padding-bottom:6px; border-bottom:2px solid var(--gold); display:inline-block;">
+        آزمون نهایی: دفاع از پادگان زمان!
+      </h2>
+      
+      <div class="timer-box" id="timer">
+        ⏳ زمان باقی‌مانده: <span id="time">3:00</span>
+      </div>
+      
+      <div id="questions">
+        <!-- Questions will be generated by JS -->
+      </div>
+      
+      <div class="btn-nav">
+        <button class="btn" id="prev5">قبلی</button>
+        <button class="btn btn-success" id="submitBtn" disabled>ارسال آزمون</button>
+      </div>
+    </section>
+
+    <!-- Section 6: Feedback - ENHANCED -->
+    <section id="section6" class="section">
+      <div class="feedback-container">
+        <div class="badge-container">
+          <div class="badge">
+            <div class="badge-text">نابغهٔ<br>نظم</div>
+          </div>
+        </div>
+        
+        <div class="feedback-name" id="feedbackName">
+          کارآگاه جوان
+        </div>
+        
+        <div class="feedback-message" id="feedbackMessage">
+          تو واقعاً یک قهرمانِ زمان هستی! 🌟
+        </div>
+        
+        <button id="showAnswersBtn" class="btn btn-primary" style="width:100%; margin:20px 0;">
+          مشاهدهٔ پاسخ‌نامه
+        </button>
+        
+        <button id="certificateBtn" class="btn btn-certificate">
+          🏆 دریافت گواهی "نابغهٔ نظم"
+        </button>
+        
+        <div id="answerSheet" class="answer-sheet">
+          <!-- Answers will be populated -->
+        </div>
+        
+        <div class="btn-nav">
+          <button class="btn btn-primary" id="restartBtn">بازگشت به صفحه اصلی</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ========== DATA ==========
+    const QUESTIONS = [
+      { text: "کدام دزد زمان می‌گوید \"فردا انجام می‌دم\"؟", options: ["آقای کلافه", "غول تبلت", "خانم فردا", "دزد جوراب"], correct: "خانم فردا" },
+      { text: "\"قورباغه بزرگ\" در کارآگاهی یعنی چه؟", options: ["کار سخت مثل ریاضی", "یک حیوان واقعی", "شکلات خوشمزه", "دشمن اصلی"], correct: "کار سخت مثل ریاضی" },
+      { text: "اولین قدم برای تسخیر زمان چیست؟", options: ["تماشای تلویزیون", "شناسایی دزدان زمان", "خوابیدن", "بازی کردن"], correct: "شناسایی دزدان زمان" },
+      { text: "تکنیک ۵ دقیقه برای چه کاری است؟", options: ["تله‌گذاری برای تنبلی", "پیدا کردن جوراب", "تماشای تبلت", "خوابیدن"], correct: "تله‌گذاری برای تنبلی" },
+      { text: "مغز بعد از چند دقیقه کار نیاز به استراحت دارد؟", options: ["۱۰ دقیقه", "۳۰ دقیقه", "۴۵ دقیقه", "۲ ساعت"], correct: "۴۵ دقیقه" },
+      { text: "برنامه هفتگی به چه چیزی شبیه است؟", options: ["نقشه گنج", "کتاب درس", "لیست خرید", "عکس مدرسه"], correct: "نقشه گنج" },
+      { text: "کدام یک از این‌ها یک دزد زمان است؟", options: ["چیدن کیف از شب قبل", "تمیز کردن میز تحریر", "نیم ساعت گشتن دنبال مداد", "نوشتن برنامه"], correct: "نیم ساعت گشتن دنبال مداد" },
+      { text: "برای شارژ مغز چه کاری باید کرد؟", options: ["آب خوردن و حرکت کششی", "تماشای تبلت", "خوابیدن", "بازی کردن"], correct: "آب خوردن و حرکت کششی" },
+      { text: "کدام کار نشانهٔ یک کارآگاه حرفه‌ای است؟", options: ["بازی کردن تا آخر شب", "چیدن کیف از شب قبل", "گفتن \"فردا انجام می‌دم\"", "گشتن دنبال وسایل"], correct: "چیدن کیف از شب قبل" },
+      { text: "بزرگترین گنج یک کارآگاه چیست؟", options: ["پول", "مدال", "آرامش", "تبلت"], correct: "آرامش" }
+    ];
+
+    // ========== STATE ==========
+    let currentSection = 1;
+    let detectiveName = '';
+    let answers = new Array(10).fill(null);
+    let timeLeft = 180;
+    let timerInterval = null;
+    let testSubmitted = false;
+
+    // ========== DOM HELPERS ==========
+    const $ = (id) => document.getElementById(id);
+    const show = (id) => {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      $(id).classList.add('active');
+      currentSection = parseInt(id.replace('section', '')) || 1;
+    };
+
+    // ========== SNOWFLAKES ==========
+    function createSnow() {
+      const snow = $('snow');
+      for (let i = 0; i < 25; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.style.left = `${Math.random() * 100}vw`;
+        flake.style.width = `${Math.random() * 2.5 + 1.5}px`;
+        flake.style.height = flake.style.width;
+        flake.style.opacity = Math.random() * 0.4 + 0.3;
+        flake.style.animationDuration = `${Math.random() * 6 + 3}s`;
+        snow.appendChild(flake);
+      }
+    }
+
+    // ========== RENDER TEST ==========
+    function renderTest() {
+      let html = '';
+      QUESTIONS.forEach((q, i) => {
+        html += `
+          <div class="question-item">
+            <div class="question-header">سوال ${i + 1}</div>
+            <p>${q.text}</p>
+            <div class="options" id="opts-${i}">
+              ${q.options.map((opt, j) => `
+                <button class="option-btn" data-q="${i}" data-opt="${j}">${opt}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+      $('questions').innerHTML = html;
+      
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.onclick = function() {
+          const qIndex = parseInt(this.getAttribute('data-q'));
+          const optIndex = parseInt(this.getAttribute('data-opt'));
+          
+          document.querySelectorAll(`[data-q="${qIndex}"]`).forEach(b => {
+            b.classList.remove('selected');
+          });
+          
+          this.classList.add('selected');
+          answers[qIndex] = QUESTIONS[qIndex].options[optIndex];
+          
+          const allAnswered = answers.every(a => a !== null);
+          $('submitBtn').disabled = !allAnswered;
+        };
+      });
+    }
+
+    // ========== TIMER ==========
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          submitTest();
+        }
+      }, 1000);
+    }
+    
+    function updateTimerDisplay() {
+      const mins = Math.floor(timeLeft / 60);
+      const secs = timeLeft % 60;
+      $('time').textContent = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+      
+      if (timeLeft <= 30) {
+        $('timer').style.background = '#ef476f';
+      }
+    }
+
+    // ========== SUBMIT TEST ==========
+    function submitTest() {
+      if (testSubmitted) return;
+      testSubmitted = true;
+      
+      if (timerInterval) clearInterval(timerInterval);
+      
+      let score = 0;
+      for (let i = 0; i < 10; i++) {
+        if (answers[i] === QUESTIONS[i].correct) score++;
+      }
+      
+      // Personalized, encouraging feedback
+      const nameDisplay = detectiveName || 'کارآگاه جوان';
+      $('feedbackName').textContent = `${nameDisplay} عزیز`;
+      
+      let message = '';
+      let badgeClass = '';
+      
+      if (score >= 9) {
+        badgeClass = 'excellent';
+        message = `وای خداییش! 🌟 تو واقعاً یک <strong>استارترِ سوپر زمان</strong> هستی!<br>همه دزدان زمان را شکار کردی و نظم را تسخیر کردی!`;
+      } else if (score >= 6) {
+        badgeClass = 'good';
+        message = `آفرین ${nameDisplay} جان! 👏 تو یک <strong>کارآگاهِ حرفه‌ای</strong> هستی!<br>کمی تمرین بیشتر و می‌شی یک استارترِ سوپر زمان!`;
+      } else {
+        badgeClass = 'try-again';
+        message = `عزیزم ${nameDisplay}، تو <strong>یک قهرمان در حال رشد</strong> هستی! 🌱<br>یادت باشه: همه کارآگاه‌های بزرگ، یک روز کارآگاهِ کوچک بودند.<br>یک بار دیگه امتحان کن — مطمئنم می‌تونی! 💪`;
+      }
+      
+      $('feedbackMessage').innerHTML = message;
+      $('feedbackMessage').className = `feedback-message ${badgeClass}`;
+      
+      show('section6');
+    }
+
+    // ========== RENDER ANSWER SHEET ==========
+    function renderAnswerSheet() {
+      let html = '<h3 style="text-align:center; color:var(--ice-blue); margin-bottom:15px;">پاسخ‌نامهٔ مأموریت</h3>';
+      
+      QUESTIONS.forEach((q, i) => {
+        const isCorrect = answers[i] === q.correct;
+        const userAnswer = answers[i] || 'پاسخ داده نشده';
+        html += `
+          <div class="answer-item">
+            <div><strong>سوال ${i + 1}:</strong> ${q.text}</div>
+            <div style="margin:8px 0;">
+              ${isCorrect ? 
+                `<span class="correct">✅ آفرین! پاسخ شما کاملاً درست بود.</span>` : 
+                `<span class="incorrect">🔍 پاسخ شما: ${userAnswer}</span><br>
+                 <span class="correct">پاسخ صحیح: ${q.correct}</span>`
+              }
+            </div>
+          </div>
+        `;
+      });
+      
+      $('answerSheet').innerHTML = html;
+    }
+
+    // ========== INITIALIZE ==========
+    document.addEventListener('DOMContentLoaded', function() {
+      createSnow();
+      
+      // Landing
+      $('startBtn').onclick = () => {
+        const name = $('detectiveName').value.trim();
+        if (!name) {
+          $('detectiveName').classList.add('error');
+          $('errorMessage').style.display = 'block';
+          setTimeout(() => {
+            $('detectiveName').classList.remove('error');
+            $('errorMessage').style.display = 'none';
+          }, 2000);
+          return;
+        }
+        detectiveName = name;
+        show('section2');
+      };
+      
+      // Video
+      $('prev2').onclick = () => show('section1');
+      $('next2').onclick = () => show('section3');
+      
+      // Summary
+      $('prev3').onclick = () => show('section2');
+      $('next3').onclick = () => show('section4');
+      
+      // Examples
+      $('prev4').onclick = () => show('section3');
+      $('next4').onclick = () => {
+        show('section5');
+        renderTest();
+        timeLeft = 180;
+        testSubmitted = false;
+        startTimer();
+      };
+      
+      // Test
+      $('prev5').onclick = () => show('section4');
+      $('submitBtn').onclick = submitTest;
+      
+      // Feedback
+      $('showAnswersBtn').onclick = () => {
+        const sheet = $('answerSheet');
+        if (sheet.style.display === 'block') {
+          sheet.style.display = 'none';
+          $('showAnswersBtn').textContent = 'مشاهدهٔ پاسخ‌نامه';
+        } else {
+          sheet.style.display = 'block';
+          $('showAnswersBtn').textContent = 'پنهان کردن پاسخ‌نامه';
+          renderAnswerSheet();
+        }
+      };
+      
+      $('certificateBtn').onclick = () => {
+        alert(`🏆 گواهی "نابغهٔ نظم"\n\nبه ${detectiveName || 'کارآگاه جوان'}\n\nبه پاس تلاش بی‌وقفه‌ی شما در تسخیر زمان\n\nامضا: آکادمی کارآگاهان جوان\nدبستان غیردولتی شایان`);
+      };
+      
+      $('restartBtn').onclick = () => {
+        answers = new Array(10).fill(null);
+        timeLeft = 180;
+        testSubmitted = false;
+        detectiveName = '';
+        $('detectiveName').value = '';
+        show('section1');
+      };
+    });
+  </script>
+</body>
+</html>
+
